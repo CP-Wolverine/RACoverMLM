@@ -1,0 +1,2 @@
+Remark1 effective: deny ['d', 'g2'] | winner-based: grant ['g2']
+Prop1(i) ours: deny ['d', 'g'] | nearest-level (derived): grant | levels {'d': 'l0', 'g': 'l1'}

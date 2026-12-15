@@ -1,0 +1,158 @@
+{
+ "levelfree_disagreements": 0,
+ "levelfree_disagreements_with_16": 0,
+ "levelfree_with_baseline_as_declaration_disagreements": 35,
+ "nl_annotated_vs_this_with_16": [
+  [
+   "bobSmith orthoRecJ view",
+   "grant",
+   "deny"
+  ],
+  [
+   "charlieRhodes orthoRecJ view",
+   "grant",
+   "deny"
+  ]
+ ],
+ "nl_derived_vs_this_with_16": 0,
+ "scenarios": {
+  "a": {
+   "results": {
+    "charlieRhodes orthoRecJ view": {
+     "this": "grant",
+     "level-free": "deny",
+     "nearest-level (derived)": "grant",
+     "winner-based": "grant"
+    },
+    "jamesMoreau orthoRecJ view": {
+     "this": "grant",
+     "level-free": "deny",
+     "nearest-level (derived)": "grant",
+     "winner-based": "grant"
+    }
+   },
+   "changed_base_requests": 1
+  },
+  "b": {
+   "results": {
+    "charlieRhodes orthoRecJ view": {
+     "this": "deny (conflict)",
+     "level-free": "deny",
+     "nearest-level (derived)": "grant",
+     "winner-based": "deny (conflict)"
+    },
+    "jamesMoreau orthoRecJ view": {
+     "this": "deny (conflict)",
+     "level-free": "deny",
+     "nearest-level (derived)": "grant",
+     "winner-based": "deny (conflict)"
+    }
+   },
+   "changed_base_requests": 3
+  },
+  "c": {
+   "results": {
+    "charlieRhodes orthoRecJ view": {
+     "this": "deny (conflict)",
+     "level-free": "deny",
+     "nearest-level (derived)": "grant",
+     "winner-based": "grant"
+    }
+   },
+   "changed_base_requests": 16
+  }
+ },
+ "scenario_c_without_o3_grant": "grant",
+ "without_baseline_decision_changes": 0,
+ "with_baseline": {
+  "per_level": {
+   "o0": {
+    "app": 56,
+    "shad": 0,
+    "pre": 42,
+    "eff": 14
+   },
+   "o1": {
+    "app": 48,
+    "shad": 4,
+    "pre": 11,
+    "eff": 33
+   },
+   "o2": {
+    "app": 22,
+    "shad": 8,
+    "pre": 0,
+    "eff": 14
+   },
+   "o3": {
+    "app": 1,
+    "shad": 0,
+    "pre": 0,
+    "eff": 1
+   }
+  },
+  "slice_full_total": 198,
+  "slice_compact_total": 192,
+  "slice_full_mean": 3.54,
+  "slice_compact_mean": 3.43
+ },
+ "without_baseline": {
+  "per_level": {
+   "o0": {
+    "app": 0,
+    "shad": 0,
+    "pre": 0,
+    "eff": 0
+   },
+   "o1": {
+    "app": 48,
+    "shad": 4,
+    "pre": 11,
+    "eff": 33
+   },
+   "o2": {
+    "app": 22,
+    "shad": 8,
+    "pre": 0,
+    "eff": 14
+   },
+   "o3": {
+    "app": 1,
+    "shad": 0,
+    "pre": 0,
+    "eff": 1
+   }
+  },
+  "slice_full_total": 94,
+  "slice_compact_total": 94,
+  "slice_full_mean": 1.68,
+  "slice_compact_mean": 1.68
+ },
+ "nonbaseline_overrides": {
+  "deny over grant": 5,
+  "grant over grant": 6
+ },
+ "trust_staff": {
+  "granted_with_staff": [
+   "aliceMorgan",
+   "charlieRhodes",
+   "fatimaLoren",
+   "jamesMoreau",
+   "manoDelon"
+  ],
+  "granted_without_staff": [],
+  "staff_vs_physician_comparable": false
+ },
+ "trust_instance_grant_over_16": {
+  "with": "grant",
+  "without": "deny"
+ },
+ "trust_emergency": {
+  "14_applies_to": [
+   "jamesMoreau generalRecK add"
+  ],
+  "14_vs_1_comparable": false,
+  "14_narrower_somewhere_than_1": false,
+  "1_deeper_than_14": true
+ }
+}

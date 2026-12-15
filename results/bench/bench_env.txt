@@ -1,0 +1,10 @@
+date=2026-11-20T14:43:09Z
+os=MINGW64_NT-10.0-26300 3.4.9-be826601.x86_64 x86_64
+cpu= AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics  
+cores=16
+ram=32155228 kB
+java=openjdk version "21.0.2" 2024-01-16
+maven=Apache Maven 3.8.8 (4c87b05d9aedce574290d1acc98575ed5eb6cd39)
+maven_opts=-Xmx12g (default set by this script)
+runs=5 single=50 single_runs=1 max_facts=1000000
+bench_version=2

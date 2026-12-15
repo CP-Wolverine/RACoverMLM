@@ -1,0 +1,92 @@
+[
+ {
+  "id": "deny_1",
+  "applicable": 12,
+  "changed": 3,
+  "within_bound": true
+ },
+ {
+  "id": "deny_10_add",
+  "applicable": 28,
+  "changed": 0,
+  "within_bound": true
+ },
+ {
+  "id": "deny_10_view",
+  "applicable": 28,
+  "changed": 0,
+  "within_bound": true
+ },
+ {
+  "id": "deny_13",
+  "applicable": 1,
+  "changed": 1,
+  "within_bound": true
+ },
+ {
+  "id": "deny_8",
+  "applicable": 2,
+  "changed": 0,
+  "within_bound": true
+ },
+ {
+  "id": "grant_11",
+  "applicable": 8,
+  "changed": 8,
+  "within_bound": true
+ },
+ {
+  "id": "grant_12",
+  "applicable": 14,
+  "changed": 11,
+  "within_bound": true
+ },
+ {
+  "id": "grant_14",
+  "applicable": 1,
+  "changed": 0,
+  "within_bound": true
+ },
+ {
+  "id": "grant_2",
+  "applicable": 3,
+  "changed": 2,
+  "within_bound": true
+ },
+ {
+  "id": "grant_3",
+  "applicable": 1,
+  "changed": 1,
+  "within_bound": true
+ },
+ {
+  "id": "grant_4",
+  "applicable": 2,
+  "changed": 0,
+  "within_bound": true
+ },
+ {
+  "id": "grant_5",
+  "applicable": 4,
+  "changed": 0,
+  "within_bound": true
+ },
+ {
+  "id": "grant_6",
+  "applicable": 18,
+  "changed": 5,
+  "within_bound": true
+ },
+ {
+  "id": "grant_7",
+  "applicable": 4,
+  "changed": 1,
+  "within_bound": true
+ },
+ {
+  "id": "grant_9",
+  "applicable": 1,
+  "changed": 0,
+  "within_bound": true
+ }
+]

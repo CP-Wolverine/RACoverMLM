@@ -1,0 +1,39 @@
+{
+ "instances": 20000,
+ "requests": 192058,
+ "nonempty_app": 91283,
+ "dom": 0,
+ "anti": 0,
+ "just": 0,
+ "deny_safety": 0,
+ "cons_applicable": 179498,
+ "cons": 0,
+ "order": 0,
+ "just_winner_violations": 36,
+ "nl_broadening": 0,
+ "nl_broadening_requests": 0,
+ "multi_level_E": 4670,
+ "conflicts": 9658,
+ "slice_bound": 0,
+ "slice_multi_witness": 5230,
+ "slice_full_total": 201654,
+ "slice_compact_total": 194108,
+ "scope_equiv_pairs": 4371,
+ "scope_equiv": 0,
+ "scope_equiv_opposed_effective": 1627,
+ "scope_equiv_opposed_not_conflict": 0,
+ "inert_removals": 191311,
+ "inert_removal_violations": 0,
+ "inert_additions": 336036,
+ "inert_addition_violations": 0,
+ "denials_added": 192058,
+ "denial_monotonicity_violations": 0,
+ "grants_added": 192058,
+ "grant_added_turned_deny": 0,
+ "nl_derived_deny_safety_violations": 1187,
+ "nl_auth_deny_safety_violations": 951
+}
+winner-preemption counterexample request ('o3n3', 'o3n1', 'a')
+ levels ['o0', 'o1', 'o2', 'o3']
+ decls {'d0': ('deny', 'o3n0', 'o1n1', 'a'), 'd1': ('grant', 'o1n2', 'o1n3', 'a'), 'd2': ('grant', 'o1n1', 'o1n1', 'a'), 'd3': ('grant', 'o1n2', 'o0n0', 'a'), 'd4': ('grant', 'o1n0', 'o2n1', 'a'), 'd5': ('deny', 'o0n1', 'o3n0', 'a'), 'd6': ('deny', 'o0n1', 'o2n1', 'a')}
+ typ {'o1n1': 'o0n0', 'o1n2': 'o0n1', 'o1n3': 'o0n0', 'o2n0': 'o1n0', 'o2n1': 'o1n2', 'o3n0': 'o2n1', 'o3n1': 'o2n1', 'o3n2': 'o2n1', 'o3n3': 'o2n0'}  gen {('o3n1', 'o3n0'), ('o3n3', 'o3n1'), ('o1n2', 'o1n1'), ('o0n2', 'o0n0'), ('o1n3', 'o1n2')}

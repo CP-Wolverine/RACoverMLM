@@ -1,0 +1,92 @@
+% ==================================================================================
+%   PART 1: THE GENERIC KERNEL (Generalized Clabject Logic)
+%   ================================================================================== */
+
+% --- 1.1 MLM GEOMETRY (Scope Matching) --- */
+
+% MATCHES: Does a Query Entity 'Q' fall within a Policy Scope 'S'? */
+%matches(Q, S) :- Q=S.
+matches(Q, S) :- hasCustodian(Q, _), Q = S.
+matches(Q, S) :- isa(Q, S).
+
+% IS_NARROWER: Is Scope 'A' a subset of Scope 'B'? */
+%is_narrower(A, A).
+is_narrower(A, A) :- hasCustodian(A, _).
+is_narrower(A, B) :- subTypeOf(A, B).
+is_narrower(A, B) :- isa(A, B).
+
+% --- 1.2 HIERARCHY (Abstraction Levels) --- */
+
+% Transitive Closure: Find all abstract ancestors */
+is_abstract_ancestor(Abstract, Concrete) :- characterizes(Abstract, Concrete).
+is_abstract_ancestor(Abstract, Concrete) :-
+    characterizes(Abstract, Mid),
+    is_abstract_ancestor(Mid, Concrete).
+
+% --- 1.3 DISCOVERY (Binding) --- */
+
+% Find all Rule IDs that apply to the specific Query Instances (Sq, Oq). */
+applicable_policy(RuleID, Level, Policy, Sq, Oq, A) :-
+    declared_policy(RuleID, Level, Policy, ScopeS, ScopeO, A, Cons),
+    matches(Sq, ScopeS),
+    matches(Oq, ScopeO),
+    satisfies(Cons, Sq, Oq).
+
+% --- 1.4 INTRA-LEVEL REFINEMENT (Symmetric Covariance) --- */
+
+% Logic: SpecRule is more specific than GenRule if it is:
+%   1. Narrower-or-Equal on the Subject Axis
+%   2. Narrower-or-Equal on the Object Axis
+%   3. Strictly Narrower on at least one Axis */
+is_more_specific(SpecRuleID, GenRuleID) :-
+    declared_policy(GenRuleID,  _, _, GenS,  GenO,  _, _),
+    declared_policy(SpecRuleID, _, _, SpecS, SpecO, _, _),
+    is_narrower(SpecS, GenS),
+    is_narrower(SpecO, GenO),
+    SpecO != GenO.
+
+is_more_specific(SpecRuleID, GenRuleID) :-
+    declared_policy(GenRuleID,  _, _, GenS,  GenO,  _, _),
+    declared_policy(SpecRuleID, _, _, SpecS, SpecO, _, _),
+    is_narrower(SpecS, GenS),
+    is_narrower(SpecO, GenO),
+    SpecS != GenS.
+
+% Identify Shadowed Rules */
+is_shadowed(GenRuleID, Level, Sq, Oq, A) :-
+    applicable_policy(GenRuleID, Level, _, Sq, Oq, A),
+    applicable_policy(SpecRuleID, Level, _, Sq, Oq, A),
+    is_more_specific(SpecRuleID, GenRuleID).
+
+% The Winner for this Level */
+most_specialized_applicable_rule_at_level(Level, Policy, Sq, Oq, A) :-
+    applicable_policy(RuleID, Level, Policy, Sq, Oq, A),
+    not is_shadowed(RuleID, Level, Sq, Oq, A).
+
+% --- 1.5 INTER-LEVEL SUPPRESSION (Hierarchy) --- */
+
+is_preempted(AbstractLevel, Sq, Oq, A) :-
+    most_specialized_applicable_rule_at_level(ConcreteLevel, _, Sq, Oq, A),
+    is_abstract_ancestor(AbstractLevel, ConcreteLevel).
+
+% --- 1.6 FINAL DECISION (Effective Permission) --- */
+
+% Keep provenance: which level decided?
+effective_permission(Level, Sq, Oq, A) :-
+    most_specialized_applicable_rule_at_level(Level, grant, Sq, Oq, A),
+    not is_preempted(Level, Sq, Oq, A),
+    not most_specialized_applicable_rule_at_level(Level, deny, Sq, Oq, A). % Safety Check */
+
+effective_prohibition(Level, Sq, Oq, A) :-
+    most_specialized_applicable_rule_at_level(Level, deny, Sq, Oq, A),
+    not is_preempted(Level, Sq, Oq, A).
+
+% Projection (without provenance)
+effective_permission(Sq, Oq, A)  :- effective_permission(_, Sq, Oq, A).
+effective_prohibition(Sq, Oq, A) :- effective_prohibition(_, Sq, Oq, A).
+
+% Public API */
+has_permission(S, O, A)  :- effective_permission(S, O, A).
+has_prohibition(S, O, A) :- effective_prohibition(S, O, A).
+
+has_access(S, O, A) :- has_permission(S, O, A), not has_prohibition(S, O, A).

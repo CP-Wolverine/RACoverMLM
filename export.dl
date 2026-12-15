@@ -1,0 +1,15 @@
+% Generic graph-export layer (domain independent).
+% Derives the paper-facing graph predicates from the substrate encoding.
+has_attribute(X, Y, V) :- attribute(X), hasCustodian(X, Y), hasValue(X, V).
+triple(Subject, Predicate, Object) :-
+    hasCustodian(P, R), hasCustodian(Q, R), P != Q,
+    hasParticipant(P, Subject), hasParticipant(Q, Object),
+    hasRole(P, Predicate).
+% Within-level specialization, transitive.
+subTypeOf(X, Y) :- hasSubUnid(S, X), hasCustodian(S, C), hasCustodian(G, C), hasSuperUnid(G, Y).
+subTypeOf(X, Y) :- subTypeOf(X, A), subTypeOf(A, Y).
+% Full classification (declared typing and specialization, transitive), for use
+% by constraint programs. The kernel does not use it; it computes its own order.
+isa(X, Y) :- hasDeclaredType(X, Y).
+isa(X, Y) :- subTypeOf(X, Y).
+isa(X, Z) :- isa(X, Y), isa(Y, Z).

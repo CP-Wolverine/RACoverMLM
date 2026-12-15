@@ -1,0 +1,22 @@
+{'id': 'deny_1', 'applicable': 12, 'changed': 3, 'within_bound': True}
+{'id': 'deny_10_add', 'applicable': 28, 'changed': 0, 'within_bound': True}
+{'id': 'deny_10_view', 'applicable': 28, 'changed': 0, 'within_bound': True}
+{'id': 'deny_13', 'applicable': 1, 'changed': 1, 'within_bound': True}
+{'id': 'deny_8', 'applicable': 2, 'changed': 0, 'within_bound': True}
+{'id': 'grant_11', 'applicable': 8, 'changed': 8, 'within_bound': True}
+{'id': 'grant_12', 'applicable': 14, 'changed': 11, 'within_bound': True}
+{'id': 'grant_14', 'applicable': 1, 'changed': 0, 'within_bound': True}
+{'id': 'grant_2', 'applicable': 3, 'changed': 2, 'within_bound': True}
+{'id': 'grant_3', 'applicable': 1, 'changed': 1, 'within_bound': True}
+{'id': 'grant_4', 'applicable': 2, 'changed': 0, 'within_bound': True}
+{'id': 'grant_5', 'applicable': 4, 'changed': 0, 'within_bound': True}
+{'id': 'grant_6', 'applicable': 18, 'changed': 5, 'within_bound': True}
+{'id': 'grant_7', 'applicable': 4, 'changed': 1, 'within_bound': True}
+{'id': 'grant_9', 'applicable': 1, 'changed': 0, 'within_bound': True}
+TRACE ('jordanDoletta', 'generalRecK', 'view')
+app [('deny_10_view', 'o0', 'deny', 'jordanDoletta', 'generalRecK', 'view'), ('deny_13', 'o3', 'deny', 'jordanDoletta', 'generalRecK', 'view'), ('grant_12', 'o1', 'grant', 'jordanDoletta', 'generalRecK', 'view')]
+shadowed []
+winner [('deny_10_view', 'o0', 'deny', 'jordanDoletta', 'generalRecK', 'view'), ('deny_13', 'o3', 'deny', 'jordanDoletta', 'generalRecK', 'view'), ('grant_12', 'o1', 'grant', 'jordanDoletta', 'generalRecK', 'view')]
+preempted [('deny_10_view', 'o0', 'jordanDoletta', 'generalRecK', 'view', 'deny_13'), ('grant_12', 'o1', 'jordanDoletta', 'generalRecK', 'view', 'deny_13')]
+eff [('deny_13', 'o3', 'deny', 'jordanDoletta', 'generalRecK', 'view')]
+access False

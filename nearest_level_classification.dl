@@ -1,0 +1,31 @@
+
+
+% Attribute Extraction */
+has_attribute(X, Y, V) :- attribute(X), hasCustodian(X, Y), hasValue(X, V).
+
+% Triples (Relationships) */
+triple(Subject, Predicate, Object) :-
+    hasCustodian(P, R), hasCustodian(Q, R), P != Q,
+    hasParticipant(P, Subject), hasParticipant(Q, Object),
+    hasRole(P, Predicate).
+
+% Subtyping (Recursive) */
+subTypeOf(X, Y) :- hasSubUnid(S, X), hasCustodian(S, C), hasCustodian(G, C), hasSuperUnid(G, Y).
+subTypeOf(X, Y) :- subTypeOf(X, A), subTypeOf(A, Y).
+
+% Instantiation */
+directInstanceOf(X, Y) :- hasDeclaredType(X, Y).
+inDirectInstanceOf(X, Y) :- directInstanceOf(X, T), subTypeOf(T, Y).
+
+shallowOffSpring(X, Y) :- directInstanceOf(X, Y).
+shallowOffSpring(X, Y) :- inDirectInstanceOf(X, Y).
+deepOffSpring(X, Y) :- shallowOffSpring(X, T), shallowOffSpring(T, Y).
+deepOffSpring(X, Y) :- deepOffSpring(X, TT) , deepOffSpring(TT, Y).
+
+all_instances_of(X, Y) :- shallowOffSpring(X, Y).
+all_instances_of(X, Y) :- deepOffSpring(X, Y).
+
+% ISA (Critical for Kernel) */
+isa(S, T) :- all_instances_of(S, T).
+
+
